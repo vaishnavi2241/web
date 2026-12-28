@@ -222,7 +222,7 @@ export interface SiteVisit {
   timeSlot: string;
   mode: 'In-Person' | 'Video Tour';
   notes?: string;
-  status: 'Scheduled (Demo)' | 'Completed';
+  status: 'Scheduled' | 'Completed';
   createdAt: string;
 }
 

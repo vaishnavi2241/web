@@ -1,49 +1,43 @@
 import React, { useState } from 'react';
-import { CheckCircle2, HelpCircle, Mail, MapPin, Phone } from 'lucide-react';
 import { BRAND } from '@/config/brand';
-import { CinematicReveal } from '@/components/common/CinematicReveal';
 
 export function AboutPage() {
   return (
-    <div className="relative overflow-hidden">
-      <div className="relative mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-10">
-        <CinematicReveal mode="fade-up">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#77968B]">
-              About {BRAND.name}
-            </span>
-            <h1 className="mt-2 font-display text-4xl font-semibold text-[#142B35]">
-              {BRAND.tagline}
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#263B43]/80">
-              {BRAND.name} is an editorial, pan-India real estate technology platform designed to bring
-              architectural clarity, geographic intelligence, and transparent discovery to homebuyers,
-              renters, businesses, and landowners across all 28 Indian states and 8 union territories.
-            </p>
-          </div>
-        </CinematicReveal>
+    <div className="mx-auto max-w-[900px] px-4 py-10 space-y-8">
+      <div>
+        <h1 className="font-serif-editorial text-[32px] font-medium text-[var(--pv-text)]">
+          About {BRAND.name}
+        </h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-[var(--pv-muted)]">
+          {BRAND.name} is an India-wide real estate marketplace bringing together distinguished
+          residential homes, commercial spaces, and land parcels across major metros and emerging
+          cities.
+        </p>
+      </div>
 
-        <CinematicReveal mode="stagger-children" className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {[
-            {
-              title: 'Pan-India Depth',
-              desc: 'From Mumbai & Bengaluru to Mysuru, Jaipur, Kochi, Lucknow, Indore, and Chandigarh — discover neighbourhoods with PIN-code precision.',
-            },
-            {
-              title: 'Editorial Aesthetics',
-              desc: 'Clean layouts, verified-style specifications, floor plans, and lightweight 3D spatial previews replace cluttered classifieds.',
-            },
-            {
-              title: 'Demo MVP Transparency',
-              desc: 'All sample listings, prices, and contacts in this frontend MVP are clearly marked as demonstration data.',
-            },
-          ].map((card) => (
-            <div key={card.title} className="rounded-2xl border border-[#142B35]/10 bg-white p-6 shadow-sm">
-              <h2 className="font-display text-xl font-semibold text-[#142B35]">{card.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#263B43]/75">{card.desc}</p>
-            </div>
-          ))}
-        </CinematicReveal>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {[
+          {
+            title: 'Pan-India coverage',
+            desc: 'Browse curated listings across metros, Tier-1, and Tier-2 cities with clear locality details.',
+          },
+          {
+            title: 'Clear property facts',
+            desc: 'Review carpet area, built-up area, RERA references, and nearby landmarks without clutter.',
+          },
+          {
+            title: 'Private advisory',
+            desc: 'Schedule private site visits and connect directly with owners, developers, and advisors.',
+          },
+        ].map((card) => (
+          <div
+            key={card.title}
+            className="rounded-[8px] border border-[var(--pv-border)] bg-[var(--pv-surface)] p-5"
+          >
+            <h2 className="text-[18px] font-semibold text-[var(--pv-text)]">{card.title}</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--pv-muted)]">{card.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -62,76 +56,68 @@ export function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-        <div className="md:col-span-5 space-y-4">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#77968B]">
-            Get in Touch
-          </span>
-          <h1 className="font-display text-4xl font-semibold text-[#142B35]">Contact {BRAND.name}</h1>
-          <p className="text-sm text-[#263B43]/80">
-            Have questions about listing a property, partner integrations, or platform feedback?
+    <div className="mx-auto max-w-[900px] px-4 py-10">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div className="md:col-span-5 space-y-3">
+          <h1 className="font-serif-editorial text-[32px] font-medium text-[var(--pv-text)]">
+            Contact {BRAND.name}
+          </h1>
+          <p className="text-[15px] text-[var(--pv-muted)]">
+            Reach our concierge team for property inquiries, private viewings, or listing assistance.
           </p>
-          <div className="space-y-3 pt-4 text-sm text-[#142B35]">
-            <p className="flex items-center gap-2.5">
-              <MapPin className="h-4 w-4 text-[#77968B]" /> {BRAND.headquarters}
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 text-[#77968B]" /> {BRAND.email}
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 text-[#77968B]" /> {BRAND.phone}
-            </p>
+          <div className="space-y-2 pt-3 text-[15px] text-[var(--pv-text)]">
+            <p>{BRAND.headquarters}</p>
+            <p>{BRAND.email}</p>
+            <p>{BRAND.phone}</p>
           </div>
         </div>
 
-        <div className="md:col-span-7 rounded-3xl border border-[#142B35]/10 bg-white p-6 sm:p-8 shadow-sm">
+        <div className="md:col-span-7 rounded-[8px] border border-[var(--pv-border)] bg-[var(--pv-surface)] p-6">
           {sent ? (
-            <div className="py-10 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-[#77968B]" />
-              <h2 className="mt-3 font-display text-2xl font-semibold text-[#142B35]">
-                Message Received (Demo)
+            <div className="py-6 text-center space-y-2">
+              <h2 className="text-[18px] font-semibold text-[var(--pv-text)]">
+                Message received
               </h2>
-              <p className="mt-1 text-sm text-[#263B43]/75">
-                Thank you for reaching out. This is a frontend MVP demonstration.
+              <p className="text-[15px] text-[var(--pv-muted)]">
+                Thank you for reaching out. Our team will respond shortly.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-[#142B35]">Your Name</label>
+                <label className="block text-[13px] font-medium text-[var(--pv-muted)]">Name</label>
                 <input
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1 h-11 w-full rounded-xl border border-[#142B35]/15 px-3.5 text-sm"
+                  className="mt-1 h-11 w-full rounded-[4px] border border-[var(--pv-border)] bg-[var(--pv-page)] px-3 text-[15px] text-[var(--pv-text)]"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#142B35]">Email Address</label>
+                <label className="block text-[13px] font-medium text-[var(--pv-muted)]">Email</label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1 h-11 w-full rounded-xl border border-[#142B35]/15 px-3.5 text-sm"
+                  className="mt-1 h-11 w-full rounded-[4px] border border-[var(--pv-border)] bg-[var(--pv-page)] px-3 text-[15px] text-[var(--pv-text)]"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#142B35]">Message</label>
+                <label className="block text-[13px] font-medium text-[var(--pv-muted)]">Message</label>
                 <textarea
                   required
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#142B35]/15 p-3.5 text-sm"
+                  className="mt-1 w-full rounded-[4px] border border-[var(--pv-border)] bg-[var(--pv-page)] p-3 text-[15px] text-[var(--pv-text)]"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#142B35] py-3 text-sm font-semibold text-white hover:bg-[#1e3d4b] cursor-pointer"
+                className="h-11 w-full rounded-[4px] bg-[var(--pv-accent)] text-[15px] font-medium text-[var(--pv-accent-text)] hover:bg-[var(--pv-accent-hover)] cursor-pointer"
               >
-                Send Message
+                Send message
               </button>
             </form>
           )}
@@ -144,40 +130,32 @@ export function ContactPage() {
 export function HelpPage() {
   const faqs = [
     {
-      q: 'Are the property listings on PROPVERSE live?',
-      a: 'No. This is a frontend MVP demonstration. All sample listings, prices, RERA IDs, and owner contacts are clearly marked as sample/demo data.',
+      q: 'How do I schedule a private property viewing?',
+      a: 'Open any property listing and use the Schedule a visit form to select your preferred date and contact details.',
     },
     {
-      q: 'Can I post a property and see it in the marketplace?',
-      a: 'Yes! Use the 8-step Post Property wizard. Your submitted listing is persisted in your browser’s localStorage and immediately appears in search results and My Listings.',
+      q: 'How does Post Property work?',
+      a: 'Submit your property details, photos, and contact information on the Post Property page to publish your listing.',
     },
     {
-      q: 'Which Indian locations are supported?',
-      a: 'All 28 states and 8 union territories are supported, including metros, Tier-1/2/3 cities, localities, and 6-digit PIN code search.',
-    },
-    {
-      q: 'How does the 3D Architectural Viewer work?',
-      a: 'Built with React Three Fiber and Three.js, it renders lightweight architectural massing directly in WebGL, pauses when off-screen, and respects reduced-motion preferences.',
+      q: 'Can I save properties to compare later?',
+      a: 'Yes. Select the heart icon on any listing card to add it to your Saved Homes shortlist.',
     },
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#77968B]">
-        <HelpCircle className="h-4 w-4" /> Help &amp; Support
-      </div>
-      <h1 className="mt-2 font-display text-4xl font-semibold text-[#142B35]">
-        Frequently Asked Questions
+    <div className="mx-auto max-w-[900px] px-4 py-10 space-y-6">
+      <h1 className="font-serif-editorial text-[32px] font-medium text-[var(--pv-text)]">
+        Help and support
       </h1>
-
-      <div className="mt-8 space-y-4">
+      <div className="space-y-4">
         {faqs.map((item) => (
           <div
             key={item.q}
-            className="rounded-2xl border border-[#142B35]/10 bg-white p-6 shadow-sm"
+            className="rounded-[8px] border border-[var(--pv-border)] bg-[var(--pv-surface)] p-5"
           >
-            <h2 className="font-display text-lg font-semibold text-[#142B35]">{item.q}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#263B43]/80">{item.a}</p>
+            <h2 className="text-[18px] font-semibold text-[var(--pv-text)]">{item.q}</h2>
+            <p className="mt-1.5 text-[15px] text-[var(--pv-muted)]">{item.a}</p>
           </div>
         ))}
       </div>

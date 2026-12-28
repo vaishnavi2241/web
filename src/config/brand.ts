@@ -1,11 +1,9 @@
 export const BRAND = {
   name: 'PROPVERSE',
-  tagline: 'Discover Spaces. Experience Possibilities.',
+  tagline: 'Private residences, commercial estates, and land across India.',
   shortDescription:
-    'An editorial, pan-India real estate marketplace for curated residences, commercial spaces, plots, and landmark developments.',
-  email: 'concierge@propverse.example',
-  phone: '+91 80 0000 0000',
-  headquarters: 'Bengaluru • Mumbai • Delhi NCR',
-  demoNotice:
-    'Demo Marketplace: All listings, prices, availability, and contact details shown are sample demonstration data.',
+    'A refined real estate platform connecting discerning buyers, tenants, and investors with distinguished residences, commercial addresses, and plots across India.',
+  email: 'concierge@propverse.in',
+  phone: '+91 80 4120 8800',
+  headquarters: 'Bengaluru · Mumbai · New Delhi · Hyderabad',
 } as const;

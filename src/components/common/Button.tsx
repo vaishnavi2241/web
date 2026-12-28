@@ -2,30 +2,27 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'text';
   size?: 'sm' | 'md' | 'lg';
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', children, ...props }, ref) => {
     const base =
-      'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#D7B98E]';
+      'inline-flex items-center justify-center gap-2 rounded-[4px] font-medium transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants = {
       primary:
-        'bg-[#142B35] text-white hover:bg-[#1e3d4b] shadow-sm hover:shadow-md active:scale-[0.98]',
+        'bg-[var(--pv-accent)] text-[var(--pv-accent-text)] hover:bg-[var(--pv-accent-hover)]',
       secondary:
-        'bg-[#D7B98E] text-[#142B35] hover:bg-[#c9a878] shadow-sm active:scale-[0.98]',
-      outline:
-        'border border-[#142B35]/20 bg-white text-[#142B35] hover:border-[#142B35] hover:bg-[#F7F6F2]',
-      ghost: 'text-[#263B43] hover:bg-[#142B35]/5 hover:text-[#142B35]',
-      danger: 'bg-red-600 text-white hover:bg-red-700',
+        'border border-[var(--pv-border)] bg-[var(--pv-surface)] text-[var(--pv-text)] hover:border-[var(--pv-text)]',
+      text: 'bg-transparent text-[var(--pv-accent)] hover:underline px-1',
     };
 
     const sizes = {
-      sm: 'h-9 px-3.5 text-xs',
-      md: 'h-11 px-5 text-sm',
-      lg: 'h-12 px-7 text-base',
+      sm: 'h-9 px-3 text-[13px]',
+      md: 'h-10 px-4 text-[15px]',
+      lg: 'h-11 px-5 text-[15px]',
     };
 
     return (

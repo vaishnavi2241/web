@@ -118,7 +118,7 @@ export function MarketplaceProvider({ children }: { children: React.ReactNode })
     const newVisit: SiteVisit = {
       ...visit,
       id: `visit-${Date.now()}`,
-      status: 'Scheduled (Demo)',
+      status: 'Scheduled',
       createdAt: new Date().toISOString(),
     };
     setSiteVisits((prev) => [newVisit, ...prev]);

@@ -1,28 +1,25 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type ThemeMode = 'daylight' | 'dusk' | 'coast';
+export type ThemeMode = 'light' | 'dark';
 
 interface ThemeContextValue {
   theme: ThemeMode;
+  cycleTheme: () => void;
   setTheme: (theme: ThemeMode) => void;
 }
 
 const THEME_STORAGE_KEY = 'propverse_theme';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'daylight';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'daylight' || saved === 'dusk' || saved === 'coast') {
-      return saved;
-    }
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dusk';
-    }
+    if (saved === 'light' || saved === 'dark') return saved;
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
   } catch {
     // ignore storage errors
   }
-  return 'daylight';
+  return 'light';
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
@@ -31,8 +28,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -40,12 +36,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [theme]);
 
-  const setTheme = (next: ThemeMode) => {
-    setThemeState(next);
-  };
+  const setTheme = (next: ThemeMode) => setThemeState(next);
+  const cycleTheme = () =>
+    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, cycleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

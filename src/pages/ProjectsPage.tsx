@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Building, Calendar, MapPin, ShieldCheck } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { SAMPLE_PROJECTS } from '@/data/projects';
 import { formatIndianPrice, cn } from '@/lib/utils';
-import { DemoBadge } from '@/components/common/DemoBadge';
+import { PropertyDetailsModal } from '@/components/property/PropertyDetailsModal';
+import { projectToProperty } from '@/utils/projectToProperty';
+import type { Property } from '@/types';
 
 const STATUS_FILTERS = ['All', 'Upcoming', 'New Launch', 'Under Construction', 'Ready to Move'] as const;
 
@@ -12,6 +13,7 @@ export function ProjectsPage() {
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [status, setStatus] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'default' | 'price-asc' | 'price-desc'>('default');
+  const [modalProperty, setModalProperty] = useState<Property | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -30,25 +32,18 @@ export function ProjectsPage() {
   }, [query, status, sortBy]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#77968B]">
-            Primary Market Developments
-          </span>
-          <h1 className="mt-1.5 font-display text-3xl sm:text-4xl font-semibold text-[#142B35]">
-            New &amp; Upcoming Projects Across India
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#263B43]/75">
-            Explore RERA-referenced demonstration developments from leading regional builders across metros and Tier-2 corridors.
-          </p>
-        </div>
-
-        <DemoBadge label="Sample Demo Projects" />
+    <div className="mx-auto max-w-[1200px] px-4 py-8 space-y-6">
+      <div>
+        <h1 className="font-serif-editorial text-[32px] font-medium text-[var(--pv-text)]">
+          New and upcoming projects
+        </h1>
+        <p className="mt-1 text-[15px] text-[var(--pv-muted)]">
+          Curated residential developments across Indian cities.
+        </p>
       </div>
 
       {/* Filters Bar */}
-      <div className="mt-8 rounded-2xl border border-[#142B35]/10 bg-white p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="rounded-[8px] border border-[var(--pv-border)] bg-[var(--pv-surface)] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {STATUS_FILTERS.map((st) => (
             <button
@@ -56,10 +51,10 @@ export function ProjectsPage() {
               type="button"
               onClick={() => setStatus(st)}
               className={cn(
-                'rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer',
+                'h-10 rounded-[4px] px-3.5 text-[13px] font-medium cursor-pointer',
                 status === st
-                  ? 'bg-[#142B35] text-white'
-                  : 'bg-[#F7F6F2] text-[#263B43] hover:bg-[#142B35]/10'
+                  ? 'bg-[var(--pv-accent)] text-[var(--pv-accent-text)]'
+                  : 'border border-[var(--pv-border)] bg-[var(--pv-surface)] text-[var(--pv-text)]'
               )}
             >
               {st}
@@ -67,103 +62,87 @@ export function ProjectsPage() {
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search project, builder, or city..."
-            aria-label="Search projects"
-            className="h-10 w-full sm:w-64 rounded-xl border border-[#142B35]/15 bg-[#F7F6F2] px-3.5 text-xs text-[#142B35]"
+            placeholder="Filter by project, builder, or city..."
+            aria-label="Filter projects"
+            className="h-11 sm:h-10 w-full sm:w-60 rounded-[4px] border border-[var(--pv-border)] bg-[var(--pv-page)] px-3 text-[15px] text-[var(--pv-text)]"
           />
           <select
             aria-label="Sort projects"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="h-10 rounded-xl border border-[#142B35]/15 bg-white px-3 text-xs font-medium text-[#142B35]"
+            className="h-11 sm:h-10 rounded-[4px] border border-[var(--pv-border)] bg-[var(--pv-page)] px-3 text-[13px] font-medium text-[var(--pv-text)]"
           >
             <option value="default">Sort: Featured</option>
-            <option value="price-asc">Starting Price: Low to High</option>
-            <option value="price-desc">Starting Price: High to Low</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
           </select>
         </div>
       </div>
 
       {/* Project Cards */}
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((proj) => (
           <article
             key={proj.id}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-[#142B35]/10 bg-white shadow-sm hover:shadow-xl transition-all"
+            role="button"
+            tabIndex={0}
+            onClick={() => setModalProperty(projectToProperty(proj))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setModalProperty(projectToProperty(proj));
+              }
+            }}
+            className="group flex flex-col cursor-pointer overflow-hidden rounded-[8px] border border-[var(--pv-border)] bg-[var(--pv-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--pv-muted)]"
           >
-            <div className="relative h-56 overflow-hidden">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--pv-subtle)]">
               <img
                 src={proj.images[0]}
-                alt={proj.name}
+                alt={`${proj.name} in ${proj.locality}, ${proj.city}`}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
-              <span className="absolute top-3 left-3 rounded-full bg-[#142B35] px-3 py-1 text-[11px] font-semibold text-[#D7B98E]">
-                {proj.status}
-              </span>
             </div>
 
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex items-center justify-between text-xs text-[#77968B] font-medium">
-                <span className="flex items-center gap-1">
-                  <Building className="h-3.5 w-3.5" />
-                  {proj.builder}
-                </span>
-                <span className="flex items-center gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  RERA Demo
-                </span>
-              </div>
-
-              <h2 className="mt-1.5 font-display text-xl font-semibold text-[#142B35]">
+            <div className="flex flex-1 flex-col p-4">
+              <p className="text-[13px] text-[var(--pv-muted)]">
+                {proj.status} · {proj.builder}
+              </p>
+              <h2 className="mt-1 text-[18px] font-semibold text-[var(--pv-text)] group-hover:text-[var(--pv-accent)] transition-colors">
                 {proj.name}
               </h2>
-              <p className="mt-1 flex items-center gap-1 text-xs text-[#263B43]/75">
-                <MapPin className="h-3.5 w-3.5 text-[#D7B98E]" />
-                {proj.locality}, {proj.city}, {proj.state}
+              <p className="mt-1 text-[13px] text-[var(--pv-muted)]">
+                {proj.locality}, {proj.city}
               </p>
 
-              <p className="mt-3 text-xs leading-relaxed text-[#263B43]/75 line-clamp-2">
-                {proj.description}
-              </p>
-
-              <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F7F6F2] p-3 text-xs">
-                <div>
-                  <p className="text-[11px] text-[#263B43]/60">Price Range</p>
-                  <p className="font-bold text-[#142B35]">
-                    {formatIndianPrice(proj.startingPrice, 'Buy')} &ndash;{' '}
-                    {formatIndianPrice(proj.maxPrice, 'Buy')}
-                  </p>
+              <div className="mt-auto pt-4">
+                <p className="text-[15px] font-semibold text-[var(--pv-text)]">
+                  From {formatIndianPrice(proj.startingPrice, 'Buy')}
+                </p>
+                <div className="mt-3 flex items-center justify-between border-t border-[var(--pv-border)] pt-3">
+                  <span className="text-[13px] text-[var(--pv-muted)]">
+                    Possession: {proj.possessionDate}
+                  </span>
+                  <span className="text-[13px] font-medium text-[var(--pv-accent)] group-hover:underline">
+                    View Details
+                  </span>
                 </div>
-                <div>
-                  <p className="text-[11px] text-[#263B43]/60">Possession</p>
-                  <p className="flex items-center gap-1 font-semibold text-[#142B35]">
-                    <Calendar className="h-3 w-3 text-[#77968B]" />
-                    {proj.possessionDate}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between pt-2">
-                <span className="text-xs font-medium text-[#263B43]/70">
-                  {proj.configurations.join(' • ')}
-                </span>
-                <Link
-                  to={`/projects/${proj.id}`}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#142B35] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1e3d4b]"
-                >
-                  Explore <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
               </div>
             </div>
           </article>
         ))}
       </div>
+
+      <PropertyDetailsModal
+        property={modalProperty}
+        onClose={() => setModalProperty(null)}
+        contextTitle="New Project"
+      />
     </div>
   );
 }

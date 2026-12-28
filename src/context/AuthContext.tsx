@@ -10,12 +10,12 @@ interface AuthContextValue {
   updateProfile: (updates: Partial<UserProfile>) => void;
 }
 
-const AUTH_STORAGE_KEY = 'propverse_demo_user';
+const AUTH_STORAGE_KEY = 'propverse_user';
 
-const DEFAULT_DEMO_USER: UserProfile = {
-  id: 'user-demo-1',
+const DEFAULT_USER: UserProfile = {
+  id: 'user-pv-1',
   name: 'Aarav Sharma',
-  email: 'aarav.sharma@propverse.example',
+  email: 'aarav.sharma@propverse.in',
   phone: '+91 98450 00112',
   city: 'Bengaluru',
   role: 'Buyer / Tenant',
@@ -55,8 +55,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .replace(/\b\w/g, (c) => c.toUpperCase());
 
     setUser({
-      ...DEFAULT_DEMO_USER,
-      name: derivedName || DEFAULT_DEMO_USER.name,
+      ...DEFAULT_USER,
+      name: derivedName || DEFAULT_USER.name,
       email,
     });
   };
